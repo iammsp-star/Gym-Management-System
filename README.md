@@ -1,5 +1,7 @@
 # Gym Management System (White-Label Template)
 
+**Live Demo:** https://gym-management-system-demo.vercel.app
+
 Multi-role Gym Management System supporting Member, Reception, Trainer, and Owner (Malik) roles.
 
 ## 5-Step Setup
