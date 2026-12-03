@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { createServerClient } from '@/lib/supabase/server';
 
 interface SyncRequest {
   gymId: string;
@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const supabase = await createClient();
+    const supabase = await createServerClient();
 
     if (action === 'sync' && data) {
       // Process sync from Google Sheet data
@@ -218,7 +218,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'gymId is required' }, { status: 400 });
   }
 
-  const supabase = await createClient();
+  const supabase = await createServerClient();
 
   const { data: gym } = await supabase
     .from('gyms')
