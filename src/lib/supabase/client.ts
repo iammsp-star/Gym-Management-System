@@ -1,8 +1,9 @@
 import { createBrowserClient } from '@supabase/ssr';
 import { createDemoClient } from '@/lib/demo-client';
+import { isDemoModeEnabled } from '@/lib/demo-mode';
 
 export function createClient(): ReturnType<typeof createBrowserClient> {
-  if (process.env.NEXT_PUBLIC_DEMO_MODE === 'true') {
+  if (isDemoModeEnabled()) {
     return createDemoClient() as unknown as ReturnType<typeof createBrowserClient>;
   }
 
