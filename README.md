@@ -93,7 +93,46 @@ Owner-only Gym Management System with multi-tenant data isolation and Google She
 - Demo user account for Owner role
 - Cookie-based demo session management
 
-### Security
+### Cross-Platform App Build
+
+### PWA (Browser Install)
+The app is a full PWA — install directly from Chrome/Safari/Edge/Brave. No app store needed.
+
+### Android APK
+```bash
+npm run build:android
+```
+Output: `android/app/build/outputs/apk/debug/app-debug.apk`
+
+### iOS
+```bash
+npm run build:ios
+```
+Opens Xcode workspace for build/TestFlight export.
+
+### Windows (.exe)
+```bash
+npm run dist:win
+```
+Output: `dist/Aapka Gym Owner Setup.exe`
+
+### macOS (.dmg)
+```bash
+npm run dist:mac
+```
+Output: `dist/Aapka Gym Owner.dmg`
+
+### Linux (.AppImage)
+```bash
+npm run dist:linux
+```
+Output: `dist/Aapka Gym Owner.AppImage`
+
+### Capacitor Sync
+```bash
+npm run cap:sync
+```
+Builds web bundle and syncs to Android/iOS projects.
 - No hardcoded secrets in code or git history
 - .env files gitignored
 - Anon key only in browser (service role never exposed)

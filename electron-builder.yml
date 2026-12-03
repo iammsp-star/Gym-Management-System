@@ -1,0 +1,23 @@
+appId: com.aapkagym.owner
+productName: Aapka Gym Owner
+directories:
+  output: dist
+  buildResources: public
+files:
+  - out/**/*
+  - electron/**/*
+  - package.json
+win:
+  target: nsis
+  icon: public/icons/icon-512.svg
+mac:
+  target: dmg
+  icon: public/icons/icon-512.svg
+linux:
+  target: AppImage
+  icon: public/icons/icon-512.svg
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
