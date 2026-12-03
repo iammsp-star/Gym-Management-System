@@ -2,37 +2,47 @@
 
 **Live Demo:** https://gym-management-system-demo.vercel.app
 
-Multi-role Gym Management System supporting Member, Reception, Trainer, and Owner (Malik) roles.
+Owner-only Gym Management System with multi-tenant data isolation and Google Sheets sync.
 
 ## Features
 
-### Multi-Role Access
-- **Member** — Track workouts, view diet plans, mark attendance via QR scan, membership status & streak tracking
-- **Reception** — Manage check-ins, collect fees, renew memberships, search members
-- **Trainer** — Create workout & diet plans, track assigned member progress, view attendance
-- **Malik (Owner)** — Full business dashboard, revenue reports, member analytics, staff management, settings
+### Owner Dashboard
+- Daily overview: total active members, expiring-soon count, expired count
+- Today's fee collection (Cash + UPI), pending fees
+- Quick-action alert banner for members expiring today or within 7 days
 
-### Aapka Gym Landing Page
-- Branded landing page with 4 role selection cards (Member, Reception, Trainer, Malik)
-- Instant demo bypass — tap any role to enter the dashboard immediately (no OTP/password friction)
-- Hindi & English language support
+### Members (Master Directory)
+- Searchable, filterable list of all gym members
+- Member name & phone number
+- Active plan & join date
+- Membership expiry date with color-coded badges (Active · X days left, Expiring in X days, Expiring Today, Expired)
+- Paid / pending fee status
+- Google Sheet import via "Import Google Sheet" CTA
 
-### White-Label Customization (Malik Settings)
-- Gym name, tagline, logo upload, address, phone, email
-- Theme colors (primary, accent) with live preview
-- UPI ID & WhatsApp Business number configuration
+### Renewals (Expiry Alert & Reminder Center)
+- Auto-lists members expiring soon (today / within 7 days) or already expired
+- Owner alert banner: "X members ki membership khatam hone wali hai — inko reminder bhejo"
+- 1-tap individual WhatsApp reminder buttons (Send Reminder)
+- Bulk reminder button (Send Reminder to All)
+- Pre-filled editable WhatsApp message template with member name, expiry date, and gym name
+
+### Settings (White-Label Branding & Google Sheet Connection)
+- Live Gym Name editor
+- Logo uploader
+- Brand Theme Color picker (primary, accent)
+- UPI ID configuration
+- WhatsApp Business number
+- Google Sheet Sync configuration (Sheet ID, enable/disable toggle)
+- Export / Import data (JSON backup)
+- Gate check-in QR code generation & download
 - Dark mode toggle
 - Language selection (English / Hindi)
 
-### Google Sheets Member Sync
-- Per-gym Google Sheet integration from Malik Settings
-- Enable/disable sync toggle with Sheet ID input
-- Column format: member_id | full_name | phone | plan_name | start_date | end_date | amount_paid | pending_amount | payment_mode | status
-- Sync Now — manual instant sync
-- Export current members to Google Sheet format
-- Add Member — new rows in Sheet auto-create member + membership
-- Update Member — edited rows update database records
-- Remove/Deactivate — deleted rows or status=removed soft-delete members
+### Google Sheets Member Import & Sync
+- Paste Google Sheet link / Sheet ID or upload .xlsx/.csv as fallback
+- Flexible header mapping: Name | Phone | Plan | Start Date | Expiry Date | Amount Paid | Pending Amount
+- Auto-calculate remaining days and tag status (active, expiring_soon, expired)
+- Re-sync updates changed expiry dates/fees, adds new rows, marks removed rows inactive
 - App-to-Sheet auto-push on member join or fee collection
 - Sync log summary (+N added, N updated, N removed)
 - Last synced timestamp indicator
@@ -47,74 +57,17 @@ Multi-role Gym Management System supporting Member, Reception, Trainer, and Owne
 - `current_user_gym_id()` function for tenant resolution
 - No cross-gym data leakage at database or API level
 
-### Member Self-Join (Screen 1)
-- Plan selection (1 Month, 3 Months, 12 Months)
-- Coupon code support
-- UPI / Cash payment options
-- Terms & conditions acceptance
+### Aapka Gym Landing Page
+- Branded landing page with Owner role selection card
+- Instant demo bypass — tap Owner to enter dashboard immediately (no OTP/password friction)
+- Hindi & English language support
 
-### QR Attendance (Screen 2)
-- QR code scan for check-in
-- Streak tracking & weekly tracker
-- Batch detection (Morning / Evening)
-- Plan expiry alerts with renewal prompt
-
-### Workout Tracking (Screen 3)
-- Today's workout view with exercises, sets & reps
-- Progress tracking
-- Demo video links
-- Trainer assignment display
-
-### Member Profile (Screen 4)
-- Membership details, plan, validity, status
-- Weight & goal tracking
-- Streak count
-- Attendance history
-- Language & logout settings
-
-### Reception Fees Entry (Screen 5)
-- Member search (name, phone, ID)
-- Plan selection with amount & validity
-- Payment mode (Cash / UPI)
-- Pending amount tracking
-- Receipt generation & WhatsApp send
-
-### Renewal Management (Screen 6)
-- Upcoming renewals list
-- Filters: All, Today, Tomorrow, This Week
-- Days left / expired / expiring soon badges
-- Send reminder via WhatsApp (single or bulk)
-
-### Reception Attendance (Screen 7)
-- Today's attendance overview
-- Total check-ins, morning/evening counts
-- Live check-in feed
-- PT client badges
-
-### Reception More (Screen 8)
-- Additional reception tools & navigation
-
-### Trainer Members (Screen 9)
-- Assigned members list with goal, weight change, weekly frequency
-- Today's attendance count
-- Member detail view
-
-### Trainer Diet Plans (Screen 10)
-- Diet plan builder with meal slots (Breakfast, Lunch, Snack, Dinner)
-- Calorie, protein, carbs, fat targets
-- Quick templates (Fat Loss, Muscle Gain, Maintenance)
-- Send plan to member via WhatsApp
-
-### Malik Report (Screen 11)
-- Today's fees (Cash / UPI breakdown)
-- Total pending, check-ins, new members, renewals
-- 7-day attendance trend chart
-- Monthly report download
-
-### Absent Members (Malik)
-- Active members not seen in 7+ days
-- Days absent, last visit, plan end date
-- Send retention message via WhatsApp (single or bulk)
+### White-Label Customization
+- Gym name, tagline, logo, address, phone, email
+- Theme colors (primary, accent) with live preview
+- UPI ID & WhatsApp Business number configuration
+- Dark mode toggle
+- Language selection (English / Hindi)
 
 ### Data Management
 - Export all data as JSON backup
@@ -137,7 +90,7 @@ Multi-role Gym Management System supporting Member, Reception, Trainer, and Owne
 - Activates when NEXT_PUBLIC_DEMO_MODE=true OR Supabase credentials are placeholders
 - Demo client with localStorage-backed database
 - Pre-seeded demo data (members, plans, memberships, attendance, workouts, diet plans)
-- Demo user accounts for all 4 roles
+- Demo user account for Owner role
 - Cookie-based demo session management
 
 ### Security
