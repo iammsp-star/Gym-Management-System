@@ -1,4 +1,4 @@
-export type UserRole = 'member' | 'reception' | 'trainer' | 'malik';
+export type UserRole = 'owner';
 
 export type MembershipStatus = 'active' | 'expiring_soon' | 'expired';
 export type PaymentMode = 'UPI' | 'Cash';

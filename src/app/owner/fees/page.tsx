@@ -143,7 +143,7 @@ export default function MalikFeesPage() {
   };
 
   return (
-    <RoleLayout role="malik" title={t('nav.fees')} subtitle={`${filteredTransactions.length} transactions • ${formatINR(stats.total)} total`}>
+    <RoleLayout title={t('nav.fees')} subtitle={`${filteredTransactions.length} transactions • ${formatINR(stats.total)} total`}>
       {/* Stats */}
       <div className="grid grid-cols-4 gap-3 mb-4">
         <Card className="p-4 text-center bg-gradient-to-r from-emerald-500 to-emerald-600">

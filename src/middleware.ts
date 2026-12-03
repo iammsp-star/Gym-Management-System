@@ -2,10 +2,7 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
 const roleRoutes: Record<string, string> = {
-  member: '/member/home',
-  reception: '/reception/attendance',
-  trainer: '/trainer/members',
-  malik: '/malik/report',
+  owner: '/owner/dashboard',
 };
 
 const publicPaths = ['/', '/login', '/join', '/api'];
@@ -29,7 +26,7 @@ export async function middleware(request: NextRequest) {
     }
 
     const expectedPath = roleRoutes[demoRole];
-    const isCorrectRoute = pathname.startsWith(`/${demoRole}`) || pathname === expectedPath;
+    const isCorrectRoute = pathname.startsWith('/owner') || pathname === expectedPath;
     if (!isCorrectRoute) {
       const url = request.nextUrl.clone();
       url.pathname = expectedPath;
@@ -80,7 +77,7 @@ export async function middleware(request: NextRequest) {
   }
 
   const expectedPath = roleRoutes[userRole];
-  const isCorrectRoute = pathname.startsWith(`/${userRole}`) || pathname === expectedPath;
+  const isCorrectRoute = pathname.startsWith('/owner') || pathname === expectedPath;
 
   if (!isCorrectRoute && pathname !== '/') {
     const url = request.nextUrl.clone();

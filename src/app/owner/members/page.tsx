@@ -128,7 +128,7 @@ export default function MalikMembersPage() {
   };
 
   return (
-    <RoleLayout role="malik" title={t('nav.members')} subtitle={`${stats.total} ${t('common.total_members')} • ${stats.active} ${t('common.active')} • ${stats.expiring} ${t('common.expiring')} • ${stats.expired} ${t('common.expired')}`}>
+    <RoleLayout title={t('nav.members')} subtitle={`${stats.total} ${t('common.total_members')} • ${stats.active} ${t('common.active')} • ${stats.expiring} ${t('common.expiring')} • ${stats.expired} ${t('common.expired')}`}>
       {/* Stats */}
       <div className="grid grid-cols-4 gap-3 mb-4">
         <Card className="p-4 text-center">

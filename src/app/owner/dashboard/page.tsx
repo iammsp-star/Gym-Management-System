@@ -155,7 +155,7 @@ export default function MalikReportPage() {
 
   if (loading) {
     return (
-      <RoleLayout role="malik" title={t('report.title')}>
+      <RoleLayout title={t('report.title')}>
         <div className="flex items-center justify-center h-64">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600" />
         </div>
@@ -166,7 +166,7 @@ export default function MalikReportPage() {
   const trendMax = Math.max(...(report?.attendance_trend.map(t => t.count) || [0]), 1);
 
   return (
-    <RoleLayout role="malik" title={t('report.title')} subtitle={formatDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}>
+    <RoleLayout title={t('report.title')} subtitle={formatDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}>
       {/* Main Stats */}
       <div className="grid grid-cols-2 gap-3 mb-4">
         <Card className="p-4 bg-gradient-to-r from-emerald-500 to-emerald-600">

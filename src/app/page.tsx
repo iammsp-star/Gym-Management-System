@@ -14,17 +14,11 @@ import type { UserRole } from '@/types';
 import { Users, Smartphone, Dumbbell, Crown, Check, ArrowRight, Sparkles } from 'lucide-react';
 
 const roles: Array<{ value: UserRole; labelKey: string; labelFallback: string; icon: React.ReactNode; descriptionKey: string; descriptionFallback: string }> = [
-  { value: 'member', labelKey: 'landing.member', labelFallback: 'Member', icon: <Users className="w-6 h-6" />, descriptionKey: 'landing.member_desc', descriptionFallback: 'Track workouts, view diet plans, mark attendance via QR' },
-  { value: 'reception', labelKey: 'landing.reception', labelFallback: 'Reception', icon: <Smartphone className="w-6 h-6" />, descriptionKey: 'landing.reception_desc', descriptionFallback: 'Manage check-ins, collect fees, renew memberships' },
-  { value: 'trainer', labelKey: 'landing.trainer', labelFallback: 'Trainer', icon: <Dumbbell className="w-6 h-6" />, descriptionKey: 'landing.trainer_desc', descriptionFallback: 'Create workout & diet plans, track member progress' },
-  { value: 'malik', labelKey: 'landing.malik', labelFallback: 'Malik (Owner)', icon: <Crown className="w-6 h-6" />, descriptionKey: 'landing.malik_desc', descriptionFallback: 'Full business overview, revenue, staff & member analytics' },
+  { value: 'owner', labelKey: 'landing.owner', labelFallback: 'Owner', icon: <Crown className="w-6 h-6" />, descriptionKey: 'landing.owner_desc', descriptionFallback: 'Full business overview, revenue, member analytics & settings' },
 ];
 
 const roleRoutes: Record<UserRole, string> = {
-  member: '/member/home',
-  reception: '/reception/attendance',
-  trainer: '/trainer/members',
-  malik: '/malik/report',
+  owner: '/owner/dashboard',
 };
 
 const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';

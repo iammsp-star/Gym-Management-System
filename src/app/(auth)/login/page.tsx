@@ -16,17 +16,11 @@ import type { UserRole } from '@/types';
 import { Check, Smartphone, Users, Dumbbell, Crown } from 'lucide-react';
 
 const roles: Array<{ value: UserRole; labelKey: string; labelFallback: string; icon: React.ReactNode }> = [
-  { value: 'member', labelKey: 'login.member', labelFallback: 'Member', icon: <Users className="w-5 h-5" /> },
-  { value: 'reception', labelKey: 'login.reception', labelFallback: 'Reception', icon: <Smartphone className="w-5 h-5" /> },
-  { value: 'trainer', labelKey: 'login.trainer', labelFallback: 'Trainer', icon: <Dumbbell className="w-5 h-5" /> },
-  { value: 'malik', labelKey: 'login.malik', labelFallback: 'Malik', icon: <Crown className="w-5 h-5" /> },
+  { value: 'owner', labelKey: 'login.owner', labelFallback: 'Owner', icon: <Crown className="w-5 h-5" /> },
 ];
 
 const roleRoutes: Record<UserRole, string> = {
-  member: '/member/home',
-  reception: '/reception/attendance',
-  trainer: '/trainer/members',
-  malik: '/malik/report',
+  owner: '/owner/dashboard',
 };
 
 const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
@@ -46,7 +40,7 @@ function LoginContent() {
     if (roleParam && roles.some(r => r.value === roleParam)) {
       return roleParam as UserRole;
     }
-    return 'member';
+    return 'owner';
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');

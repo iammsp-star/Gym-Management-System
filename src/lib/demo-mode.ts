@@ -27,15 +27,9 @@ export function isDemoModeEnabled(): boolean {
 }
 
 export const ROLE_HOME_ROUTES: Record<UserRole, string> = {
-  member: '/member/home',
-  reception: '/reception/attendance',
-  trainer: '/trainer/members',
-  malik: '/malik/report',
+  owner: '/owner/dashboard',
 };
 
 export const DEMO_ROLE_USER_IDS: Record<UserRole, string> = {
-  member: '11111111-2222-3333-4444-555555555555',
-  reception: 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb',
-  trainer: 'dddddddd-dddd-dddd-dddd-dddddddddddd',
-  malik: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
+  owner: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
 };

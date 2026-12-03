@@ -154,7 +154,7 @@ export default function MalikAbsentPage() {
   };
 
   return (
-    <RoleLayout role="malik" title={t('absent.title')} subtitle={t('absent.subtitle')}>
+    <RoleLayout title={t('absent.title')} subtitle={t('absent.subtitle')}>
       {/* Stats */}
       <div className="grid grid-cols-3 gap-3 mb-4">
         <Card className="p-4 text-center bg-red-50 border-red-100">

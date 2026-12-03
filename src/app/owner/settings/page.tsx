@@ -156,7 +156,7 @@ export default function MalikSettingsPage() {
   };
 
   return (
-    <RoleLayout role="malik" title={t('nav.settings')} subtitle={t('common.manage_settings') || 'Manage your gym settings'}>
+    <RoleLayout title={t('nav.settings')} subtitle={t('common.manage_settings') || 'Manage your gym settings'}>
       {/* Success Message */}
       {success && (
         <Card className="mb-4 border-emerald-200 bg-emerald-50 animate-slide-up">

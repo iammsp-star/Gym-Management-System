@@ -4,10 +4,7 @@ import type { UserRole } from '@/types';
 const DB_STORAGE_KEY = 'aapka-gym-demo-db-v1';
 
 export const DEMO_USERS: Record<UserRole, { id: string; full_name: string; phone: string; role: UserRole }> = {
-  member: { id: '11111111-2222-3333-4444-555555555555', full_name: 'Rahul S.', phone: '+919876543220', role: 'member' },
-  reception: { id: 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', full_name: 'Priya Sharma', phone: '+919876543211', role: 'reception' },
-  trainer: { id: 'dddddddd-dddd-dddd-dddd-dddddddddddd', full_name: 'R. Singh', phone: '+919876543213', role: 'trainer' },
-  malik: { id: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', full_name: 'Rajesh Kumar', phone: '+919876543210', role: 'malik' },
+  owner: { id: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', full_name: 'Rajesh Kumar', phone: '+919876543210', role: 'owner' },
 };
 
 function isoDaysOffset(days: number, hour = 8): string {
@@ -26,7 +23,7 @@ function dateDaysOffset(days: number): string {
 function buildInitialDb() {
   const today = dateDaysOffset(0);
   const users = [
-    { id: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', full_name: 'Rajesh Kumar', phone: '+919876543210', role: 'malik', assigned_trainer_id: null, goal: 'fitness', current_weight_kg: 80.5, streak_count: 0, last_visit_at: null, created_at: isoDaysOffset(-180) },
+    { id: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', full_name: 'Rajesh Kumar', phone: '+919876543210', role: 'owner', assigned_trainer_id: null, goal: 'fitness', current_weight_kg: 80.5, streak_count: 0, last_visit_at: null, created_at: isoDaysOffset(-180) },
     { id: 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', full_name: 'Priya Sharma', phone: '+919876543211', role: 'reception', assigned_trainer_id: null, goal: 'fitness', current_weight_kg: 58.0, streak_count: 0, last_visit_at: null, created_at: isoDaysOffset(-120) },
     { id: 'dddddddd-dddd-dddd-dddd-dddddddddddd', full_name: 'R. Singh', phone: '+919876543213', role: 'trainer', assigned_trainer_id: null, goal: 'muscle_gain', current_weight_kg: 85.0, streak_count: 0, last_visit_at: null, created_at: isoDaysOffset(-150) },
     { id: 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', full_name: 'Neha Gupta', phone: '+919876543214', role: 'trainer', assigned_trainer_id: null, goal: 'fitness', current_weight_kg: 62.0, streak_count: 0, last_visit_at: null, created_at: isoDaysOffset(-90) },
