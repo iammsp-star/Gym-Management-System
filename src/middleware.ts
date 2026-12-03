@@ -8,7 +8,7 @@ const roleRoutes: Record<string, string> = {
   malik: '/malik/report',
 };
 
-const publicPaths = ['/login', '/join', '/api'];
+const publicPaths = ['/', '/login', '/join', '/api'];
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;

@@ -41,7 +41,13 @@ function LoginContent() {
   const [step, setStep] = useState<'phone' | 'otp' | 'role'>('phone');
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
-  const [selectedRole, setSelectedRole] = useState<UserRole>('member');
+  const [selectedRole, setSelectedRole] = useState<UserRole>(() => {
+    const roleParam = searchParams.get('role');
+    if (roleParam && roles.some(r => r.value === roleParam)) {
+      return roleParam as UserRole;
+    }
+    return 'member';
+  });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
