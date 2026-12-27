@@ -1,11 +1,9 @@
-const CACHE_NAME = 'aapka-gym-v1';
+const CACHE_NAME = 'aapka-gym-v2';
 const STATIC_ASSETS = [
-  '/',
   '/login',
-  '/join',
   '/manifest.json',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  '/icons/icon-192.svg',
+  '/icons/icon-512.svg',
 ];
 
 // Install event - cache static assets
@@ -32,46 +30,46 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch event - serve from cache, fallback to network
+// Only build output and icons are safe to cache. Pages and API responses contain
+// per-user member and payment data, so they must always come from the network.
+function isStaticAsset(url) {
+  return (
+    url.origin === self.location.origin &&
+    (url.pathname.startsWith('/_next/static/') ||
+      url.pathname.startsWith('/icons/') ||
+      url.pathname === '/manifest.json')
+  );
+}
+
+// Fetch event - cache static assets, use the network for everything else
 self.addEventListener('fetch', (event) => {
-  // Skip non-GET requests
   if (event.request.method !== 'GET') return;
-  
-  // Skip chrome-extension and other non-http requests
-  if (!event.request.url.startsWith('http')) return;
-  
+
+  // Page loads: network first, with the login page as an offline fallback
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).catch(async () => {
+        const fallback = await caches.match('/login');
+        return fallback || new Response('Offline', { status: 503 });
+      })
+    );
+    return;
+  }
+
+  if (!isStaticAsset(new URL(event.request.url))) return;
+
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        // Serve from cache and update in background
-        event.waitUntil(
-          fetch(event.request).then((networkResponse) => {
-            if (networkResponse.ok) {
-              caches.open(CACHE_NAME).then((cache) => {
-                cache.put(event.request, networkResponse.clone());
-              });
-            }
-          }).catch(() => {})
-        );
-        return cachedResponse;
-      }
-      
-      // Not in cache, fetch from network
+      if (cachedResponse) return cachedResponse;
+
       return fetch(event.request).then((networkResponse) => {
-        // Cache successful responses
         if (networkResponse.ok) {
           const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone))
+          );
         }
         return networkResponse;
-      }).catch(() => {
-        // Offline fallback
-        if (event.request.mode === 'navigate') {
-          return caches.match('/login');
-        }
-        return new Response('Offline', { status: 503 });
       });
     })
   );
@@ -104,8 +102,8 @@ self.addEventListener('push', (event) => {
   const data = event.data.json();
   const options = {
     body: data.body,
-    icon: '/icons/icon-192.png',
-    badge: '/icons/badge-72.png',
+    icon: '/icons/icon-192.svg',
+    badge: '/icons/badge-72.svg',
     vibrate: [200, 100, 200],
     data: data.data,
     actions: [
